@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joe Care Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; }
+        .glass { background: #111; border: 1px solid #333; }
+    </style>
+</head>
+<body class="p-4 max-w-lg mx-auto">
+
+    <div id="loader" class="fixed inset-0 bg-black flex flex-col items-center justify-center z-50">
+        <div class="animate-pulse text-amber-500 font-bold text-xl">LOADING JOE CARE ACADEMY...</div>
+    </div>
+
+    <h1 class="text-3xl font-bold text-amber-500 my-6">JOE CARE ACADEMY</h1>
+
+    <!-- Repair Encyclopedia (Front and Center) -->
+    <div id="library" class="space-y-4">
+        <h2 class="text-xl font-bold">Repair Encyclopedia</h2>
+        <div class="glass p-4 rounded-xl">
+            <h3 class="text-amber-500 font-bold">Battery Repair</h3>
+            <p class="text-sm mt-1">Learn to identify voltage drops and safely replace cells. Workflow: Heat, pry, swap.</p>
+        </div>
+        <div class="glass p-4 rounded-xl">
+            <h3 class="text-amber-500 font-bold">Charging Ports</h3>
+            <p class="text-sm mt-1">Fix connectivity issues. Learn to identify broken pins and soldering techniques.</p>
+        </div>
+        <div class="glass p-4 rounded-xl">
+            <h3 class="text-amber-500 font-bold">Motherboard Traces</h3>
+            <p class="text-sm mt-1">Master microscopic bridging and trace repair to restore dead devices.</p>
+        </div>
+        <div class="glass p-4 rounded-xl">
+            <h3 class="text-amber-500 font-bold">Screen Engineering</h3>
+            <p class="text-sm mt-1">Understanding the sandwich of glass, digitizer, and panel to prevent backlight damage.</p>
+        </div>
+        
+        <button onclick="checkPremium()" class="w-full bg-amber-600 p-4 rounded-xl font-bold mt-6">💎 ACCESS PREMIUM MASTERCLASS</button>
+    </div>
+
+    <!-- Premium Content (Hidden until password) -->
+    <div id="premium" class="hidden glass p-6 rounded-2xl mt-6">
+        <h2 class="text-xl font-bold text-amber-500 mb-4">Premium Masterclass</h2>
+        <ul class="space-y-3 text-sm">
+            <li><b>1. Micro-Soldering:</b> Using microscope/iron to fix broken boards.</li>
+            <li><b>2. Water Damage:</b> Secret chemical cleaning to stop corrosion.</li>
+            <li><b>3. Advanced Diagnostics:</b> Using "DC Power Supply" current draw to find shorts.</li>
+            <li><b>4. Housing Transplants:</b> Moving parts from crushed frames to new ones.</li>
+        </ul>
+        <button onclick="location.reload()" class="mt-6 text-gray-400 underline">Back to Library</button>
+    </div>
+
+    <script>
+        setTimeout(() => document.getElementById('loader').style.display = 'none', 1000);
+
+        function checkPremium() {
+            let pass = prompt("Enter Password:");
+            if (pass === "JOECARE2026") {
+                document.getElementById('library').classList.add('hidden');
+                document.getElementById('premium').classList.remove('hidden');
+            } else {
+                alert("PAYMENT REQUIRED: Send N5,000 via PalmPay to 7079344481. Once sent, message me your receipt on WhatsApp.");
+                window.location.href = "https://wa.me/2347079344481?text=I%20have%20sent%20N5000%20to%20PalmPay%207079344481.%20Please%20send%20my%20Premium%20Course%20password.";
+            }
+        }
+    </script>
+</body>
+</html>
